@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DKV Gallery – Beranda</title>
+  <meta name="description" content="Pamer & upload karya DKV. Tempel link Figma atau unggah gambar, login OAuth & magic link." />
+  <link rel="icon" href="/public/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/assets/styles/base.css">
+  <link rel="stylesheet" href="/src/assets/styles/layout.css">
+  <link rel="stylesheet" href="/src/assets/styles/components.css">
+  <script src="/src/js/app.config.js"></script>
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <nav class="nav">
+      <a class="brand" href="/src/pages/index.html">
+        <img src="/public/icons/logo.svg" alt="Kreasiku" width="28" height="28" class="badge" style="background:none"/>
+        <span>Kreasiku DKV</span>
+      </a>
+      <div class="actions">
+        <!-- NEW: tombol Home -->
+        <a class="btn" href="/src/pages/index.html">Home</a>
+        <a class="btn" href="/src/pages/galeri.html">Galeri</a>
+        <a class="btn" href="/src/pages/unggah.html">Unggah</a>
+        <a class="btn" href="/src/pages/login.html">Masuk</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="blob" style="left:4%; top:6%"></div>
+<div class="blob b2" style="right:6%; top:18%"></div>
+
+<main class="container">
+  <!-- SELAMAT DATANG -->
+  <section class="hero">
+    <div>
+      <h1 style="margin:0 0 8px; font-size:clamp(28px,4vw,46px); line-height:1.1">Selamat Datang di Kreasiku DKV</h1>
+      <p class="meta" style="margin:0 0 18px">
+        Platform galeri modern untuk jurusan DKV: unggah karya, tempel link <b>Figma</b> untuk pratinjau interaktif, dan bangun portofolio yang enak dilihat.
+      </p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap">
+        <a class="btn-primary" href="/src/pages/unggah.html">+ Unggah / Tempel Link Figma</a>
+        <a class="btn" href="/src/pages/galeri.html">Lihat Galeri</a>
+      </div>
+      <div class="meta" style="display:flex; gap:10px; margin-top:14px">
+        <span>Cepat & ringan</span>•<span>SEO-friendly</span>•<span>Modern & responsif</span>
+      </div>
+    </div>
+    <article class="card" aria-label="Mockup Karya">
+      <div class="thumb">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1200&auto=format&fit=crop" alt="Contoh karya di kanvas digital">
+      </div>
+      <div style="padding:12px">
+        <strong class="title" style="display:block; margin-bottom:6px">Poster Festival Seni</strong>
+        <div style="display:flex; gap:8px; flex-wrap:wrap" class="meta">
+          <span class="k-chip">Poster</span>
+          <span class="k-chip">2025</span>
+          <span class="k-chip">XI DKV</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- TENTANG / INFORMASI -->
+  <section style="margin:8px 0 18px">
+    <div class="section-head"><h2 style="margin:0">Tentang Kreasiku</h2></div>
+    <div class="grid">
+      <div class="card" style="padding:14px">
+        <strong class="title">Galeri & Portofolio</strong>
+        <p class="meta">Susun karya Anda menjadi portofolio yang rapi, tampilkan proses dan hasil akhir.</p>
+      </div>
+      <div class="card" style="padding:14px">
+        <strong class="title">Embed Figma</strong>
+        <p class="meta">Tempel link Figma untuk pratinjau interaktif langsung di halaman karya.</p>
+      </div>
+      <div class="card" style="padding:14px">
+        <strong class="title">Interaksi</strong>
+        <p class="meta">Like, Simpan, dan Komentari karya teman Anda (butuh login).</p>
+      </div>
+      <div class="card" style="padding:14px">
+        <strong class="title">Ringan</strong>
+        <p class="meta">Halaman statis + CDN, gambar dioptimasi, responsif untuk HP.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER ATAS -->
+  <section class="ticker ticker-top" id="tickerTop" aria-label="Nilai utama">
+    <div class="ticker-track"></div>
+  </section>
+  <div id="tickerInfo"></div>
+
+  <!-- KARYA TERBARU DENGAN AKSI -->
+  <section style="margin-top:18px">
+    <div class="section-head">
+      <h2 style="margin:0">Karya Terbaru</h2>
+      <a class="btn" href="/src/pages/galeri.html">Lihat semua →</a>
+    </div>
+    <div id="latestGrid" class="grid"></div>
+  </section>
+
+  <!-- TICKER BAWAH -->
+  <section class="ticker ticker-bottom" id="tickerBottom" aria-label="Catatan pengembangan" style="margin-top:18px">
+    <div class="ticker-track"></div>
+  </section>
+  <div id="tickerInfo" style="margin-bottom:8px"></div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <small>© <span id="year"></span> Kreasiku DKV — Galeri & Embed Figma</small>
+  </div>
+</footer>
+
+<!-- Dialog Komentar (dipakai card actions) -->
+<dialog id="commentModal" class="k-modal">
+  <div class="k-modal-h">
+    <strong>Komentar</strong>
+    <button class="btn" onclick="document.getElementById('commentModal').close()">Tutup ✕</button>
+  </div>
+  <div class="k-modal-b">
+    <div class="k-comment-list" id="commentList"></div>
+    <div style="display:flex; gap:8px">
+      <input id="commentInput" class="input" placeholder="Tulis komentar..." />
+      <button id="commentAdd" class="btn-primary" type="button">Kirim</button>
+    </div>
+  </div>
+  <div class="k-modal-f">
+    <small class="meta">Jaga etika saat berkomentar.</small>
+  </div>
+</dialog>
+
+<script type="module" src="/src/js/pages/home.page.js"></script>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

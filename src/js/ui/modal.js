@@ -1,0 +1,1 @@
+// modal.js — small helper if we need modals later

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DKV Gallery – Profil</title>
+  <meta name="description" content="Profil pengguna dan karya milik saya." />
+  <link rel="icon" href="/public/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/assets/styles/base.css">
+  <link rel="stylesheet" href="/src/assets/styles/layout.css">
+  <link rel="stylesheet" href="/src/assets/styles/components.css">
+  <script src="/src/js/app.config.js"></script>
+
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <nav class="nav">
+      <a class="brand" href="/src/pages/index.html">
+        <img src="/public/icons/logo.svg" alt="Kreasiku" width="28" height="28" class="badge" style="background:none"/>
+        <span>Kreasiku DKV</span>
+      </a>
+      <div class="actions">
+        <a class="btn" href="/src/pages/galeri.html">Galeri</a>
+        <a class="btn" href="/src/pages/unggah.html">Unggah</a>
+        <a class="btn" href="/src/pages/login.html">Masuk</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="blob" style="left:4%; top:6%"></div>
+<div class="blob b2" style="right:6%; top:18%"></div>
+
+<main class="container">
+  <section style="display:grid; grid-template-columns:140px 1fr; gap:16px; align-items:center; padding:20px 0">
+    <div class="card" style="aspect-ratio:1/1"><div class="thumb"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop" alt="avatar"></div></div>
+    <div>
+      <h1 id="name" style="margin:0">Nama Pengguna</h1>
+      <div class="meta" id="email">email@sekolah.sch.id</div>
+      <div style="margin-top:10px"><button class="btn" id="logout">Keluar</button> <a class="btn" href="/src/pages/pengaturan.html">Pengaturan</a></div>
+    </div>
+  </section>
+  <section>
+    <h2 style="margin:0 0 8px">Karya Saya</h2>
+    <div id="myGrid" class="grid"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <small>© <span id="year"></span> Kreasiku DKV — Galeri & Embed Figma</small>
+  </div>
+</footer>
+<script type="module" src="/src/js/pages/profil.page.js"></script>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
