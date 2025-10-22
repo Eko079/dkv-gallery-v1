@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DKV Gallery – Unggah</title>
+  <meta name="description" content="Unggah gambar atau tempel link Figma untuk pratinjau." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles/base.css">
+  <link rel="stylesheet" href="assets/styles/layout.css">
+  <link rel="stylesheet" href="assets/styles/components.css">
+  <script src="js/app.config.js"></script>
+
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <nav class="nav">
+      <a class="brand" href="index.html">
+        <img src="icons/logo.svg" alt="Kreasiku" width="28" height="28" class="badge" style="background:none"/>
+        <span>Kreasiku DKV</span>
+      </a>
+      <div class="actions">
+        <a class="btn" href="galeri.html">Galeri</a>
+        <a class="btn" href="unggah.html">Unggah</a>
+        <a class="btn" href="login.html">Masuk</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="blob" style="left:4%; top:6%"></div>
+<div class="blob b2" style="right:6%; top:18%"></div>
+
+<main class="container">
+  <section style="padding:24px 0">
+    <h1 style="margin:0 0 10px">Unggah / Tempel Link Figma</h1>
+    <p class="meta">Pilih salah satu mode. Untuk Figma, pastikan share: <em>Anyone with the link</em>.</p>
+    <form style="display:grid; grid-template-columns:1fr 1fr; gap:18px">
+      <div>
+        <label class="small" for="mode">Jenis Input</label>
+        <select id="mode" class="select">
+          <option value="figma">Tempel Link Figma</option>
+          <option value="image">Upload Gambar</option>
+        </select>
+        <div id="groupFigma" style="margin-top:12px">
+          <label class="small" for="figmaUrl">URL Figma</label>
+          <input id="figmaUrl" type="text" placeholder="https://www.figma.com/file/..." class="input"/>
+        </div>
+        <div id="groupImage" style="margin-top:12px; display:none">
+          <label class="small" for="fileImg">File Gambar</label>
+          <input id="fileImg" type="file" accept="image/*" class="file"/>
+        </div>
+        <div style="margin-top:12px">
+          <label class="small" for="title">Judul</label>
+          <input id="title" type="text" placeholder="Contoh: Poster Pentas Seni" class="input"/>
+        </div>
+        <div style="margin-top:12px">
+          <label class="small" for="kategori">Kategori</label>
+          <select id="kategori" class="select">
+            <option>Poster</option><option>Ilustrasi</option><option>Fotografi</option><option>UI/UX</option><option>Tipografi</option><option>Logo</option>
+          </select>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap">
+          <button class="btn-primary" type="button" id="btnPreview">Preview</button>
+          <button class="btn" type="button" id="btnSave">Simpan</button>
+          <button class="btn" type="button" id="btnReset">Reset</button>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="thumb" id="preview"><div style="position:absolute; inset:0; display:grid; place-items:center; color:var(--muted)">Preview akan tampil di sini</div></div>
+          <div style="padding:10px">
+            <strong id="pTitle" class="title">—</strong>
+            <div id="pKat" class="meta">—</div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <small>© <span id="year"></span> Kreasiku DKV — Galeri & Embed Figma</small>
+  </div>
+</footer>
+<script type="module" src="js/pages/unggah.page.js"></script>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

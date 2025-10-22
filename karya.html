@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DKV Gallery – Detail Karya</title>
+  <meta name="description" content="Detail karya dan pratinjau penuh." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles/base.css">
+  <link rel="stylesheet" href="assets/styles/layout.css">
+  <link rel="stylesheet" href="assets/styles/components.css">
+  <script src="js/app.config.js"></script>
+
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <nav class="nav">
+      <a class="brand" href="index.html">
+        <img src="icons/logo.svg" alt="Kreasiku" width="28" height="28" class="badge" style="background:none"/>
+        <span>Kreasiku DKV</span>
+      </a>
+      <div class="actions">
+        <a class="btn" href="galeri.html">Galeri</a>
+        <a class="btn" href="unggah.html">Unggah</a>
+        <a class="btn" href="login.html">Masuk</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="blob" style="left:4%; top:6%"></div>
+<div class="blob b2" style="right:6%; top:18%"></div>
+
+<main class="container">
+  <section style="padding:20px 0">
+    <a class="btn" href="galeri.html">← Kembali ke Galeri</a>
+  </section>
+  <article class="card" style="max-width:1000px; margin:0 auto">
+    <div class="thumb" id="media"></div>
+    <div style="padding:12px">
+      <h1 id="title" style="margin:0 0 6px; font-size:clamp(22px,3.2vw,34px)">Judul Karya</h1>
+      <div class="meta"><span id="kat">Kategori</span> • <span id="author">Oleh: —</span></div>
+      <p id="desc" style="margin-top:10px"></p>
+    </div>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <small>© <span id="year"></span> Kreasiku DKV — Galeri & Embed Figma</small>
+  </div>
+</footer>
+<script type="module" src="js/pages/karya.page.js"></script>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
